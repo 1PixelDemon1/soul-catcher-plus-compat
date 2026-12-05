@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: MIT
 package dev.soulcatcherplus.addon.compat;
 
-import dev.soulcatcherplus.api.SoulAdapters;
-import net.minecraft.resources.Identifier;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
