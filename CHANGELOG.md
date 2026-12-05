@@ -4,6 +4,18 @@
 
 No changes yet.
 
+## 1.4.0-prerelease — 2026-12-05
+
+Prerelease for all four maintained Forge targets; new creature hooks are version-specific.
+
+- Add Cataclysm companion owner/terrain/music hooks on 1.16.5/1.19.2/1.20.1, including 1.16.5 Ignis grab protection and matching modern boss scans/lava effects.
+- On 1.19.2/1.20.1, make Harbinger head targets follow approved combat orders and Wait/offline-owner rules. Protect terrain from Leviathan direct breaking/rifts, and propagate caster provenance through abyss beams and portals.
+- Suppress Meet Your Fight companion encounter music, including the spawn/ownership timing case, while retaining native attack sounds and wild music.
+- Add Mutant Beasts (1.16.5) / Mutant Monsters (1.19.2/1.20.1) companion terrain/death corrections. On 1.20.1, separately suppress Mutant More Wither Skeleton death-body-part creation.
+- Retain standalone configured-core-JAR builds and existing integrations. Accept matching-Minecraft core 1.4.0-prerelease, 1.3.0.1, 1.3.0, or 1.3.0-prerelease. No creature integration or Forge Patchouli support is certified for 26.3.
+
+All eight fresh core/addon builds and eight runtime plus eight sources archive audits passed. Four isolated packaged core/Compat pair clients completed startup and normal exit 0. The 1.19.2/1.20.1 profiles loaded Cataclysm, Meet Your Fight, and Mutant Monsters; 1.20.1 also loaded Mutant More. The user's manual 1.16.5 checks are a separate observation. No new gameplay, multiplayer, minimum-Forge, dedicated-server, automated-test, GameTest, or UI-automation verification ran. See [prerelease notes](docs/releases/1.4.0-prerelease.md) for exact profiles.
+
 ## 1.3.0.1 — 2026-11-26
 
 Maintenance release for all four maintained Minecraft/Forge platforms.

@@ -21,6 +21,7 @@ public final class CompatAddon {
             MinecraftForge.EVENT_BUS.register(CompanionTerrain.class);
             if (ModList.get().isLoaded("twilightforest")) TwilightForestCompat.register();
             if (ModList.get().isLoaded("iceandfire")) IceAndFireCompat.register();
+            if (ModList.get().isLoaded("cataclysm")) MinecraftForge.EVENT_BUS.register(CataclysmCompat.class);
             org.apache.logging.log4j.LogManager.getLogger().info("Soul Catcher Plus integration addon initialized");
         });
     }

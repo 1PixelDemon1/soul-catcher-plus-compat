@@ -25,7 +25,7 @@ if (!coreJar.isFile() || !coreJar.name.toLowerCase().endsWith('.jar')) {
 }
 
 // Maven expects exact restrictions in ascending version order.
-def compatibleCoreVersions = ["1.3.0+${minecraft_version}".toString(), "1.3.0-prerelease+${minecraft_version}".toString(), core_version.toString()].unique()
+def compatibleCoreVersions = ["1.3.0+${minecraft_version}".toString(), "1.3.0-prerelease+${minecraft_version}".toString(), "1.3.0.1+${minecraft_version}".toString(), core_version.toString()].unique()
 def coreVersionRange = compatibleCoreVersions.collect { "[${it}]" }.join(',')
 
 // Check the actual mod metadata, independently of the selected filename.
@@ -91,46 +91,48 @@ configurations { playtestMods { transitive = false } }
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf(coreDependency)
-    if (minecraft_version == '1.16.5') {
-        // Optional at runtime; compile against the exact inspected Ice and Fire API.
-        compileOnly fg.deobf('curse.maven:the-twilight-forest-227639:3575220')
-        def iceAndFire = 'curse.maven:ice-and-fire-dragons-264231:4614457'
-        def citadel = 'curse.maven:citadel-331936:3441028'
-        compileOnly fg.deobf(iceAndFire)
-        compileOnly fg.deobf(citadel)
-        if (project.hasProperty('withIceAndFire')) {
-            apply from: 'scripts/ice_and_fire_dev.gradle'
-            runtimeOnly fg.deobf(iceAndFireDevelopmentDependency())
-            runtimeOnly fg.deobf(citadel)
-            playtestMods iceAndFire
-            playtestMods citadel
+    def twilight = 'curse.maven:the-twilight-forest-227639:3575220'
+    def iceAndFire = 'curse.maven:ice-and-fire-dragons-264231:4614457'
+    def citadel = 'curse.maven:citadel-331936:3441028'
+    def geckolib = 'maven.modrinth:8BmcQJ2H:UQGoJDhn'
+    compileOnly fg.deobf(twilight)
+    compileOnly fg.deobf(iceAndFire)
+    compileOnly fg.deobf(citadel)
+    annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+    compileOnly 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+
+    if (project.hasProperty('withIceAndFire')) {
+        apply from: 'scripts/ice_and_fire_dev.gradle'
+        runtimeOnly fg.deobf(iceAndFireDevelopmentDependency())
+        playtestMods iceAndFire
+    }
+    if (project.hasProperty('withCataclysm')) {
+        def cataclysm = 'curse.maven:lendercataclysm-551586:4418434'
+        runtimeOnly fg.deobf(cataclysm)
+        playtestMods cataclysm
+    }
+    if (project.hasProperty('withIceAndFire') || project.hasProperty('withCataclysm')) {
+        runtimeOnly fg.deobf(citadel)
+        playtestMods citadel
+    }
+    if (project.hasProperty('withTwilightForest')) {
+        runtimeOnly fg.deobf(twilight)
+        playtestMods twilight
+    }
+    if (project.hasProperty('withAquamirae')) {
+        ['curse.maven:aquamirae-536254:4420334', 'curse.maven:obscure-api-638417:4420298'].each { mod ->
+            runtimeOnly fg.deobf(mod)
+            playtestMods mod
         }
-        annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
-        compileOnly 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
-        if (project.hasProperty('withTwilightForest')) {
-            runtimeOnly fg.deobf('curse.maven:the-twilight-forest-227639:3575220')
-            playtestMods 'curse.maven:the-twilight-forest-227639:3575220'
-        }
-        if (project.hasProperty('withAquamirae')) {
-            ['maven.modrinth:8BmcQJ2H:UQGoJDhn', 'curse.maven:aquamirae-536254:4420334', 'curse.maven:obscure-api-638417:4420298'].each { mod ->
-                runtimeOnly fg.deobf(mod)
-                playtestMods mod
-            }
-        }
-    } else {
-        if (project.hasProperty('withTwilightForest')) {
-            def twilight = minecraft_version == '1.19.2' ? '4389567' : '5468648'
-            runtimeOnly fg.deobf("curse.maven:the-twilight-forest-227639:${twilight}")
-            playtestMods "curse.maven:the-twilight-forest-227639:${twilight}"
-        }
-        if (project.hasProperty('withMowzies')) {
-            def mowzie = minecraft_version == '1.19.2' ? '5180680' : '7815705'
-            def gecko = minecraft_version == '1.19.2' ? '4407241' : '7553267'
-            runtimeOnly fg.deobf("curse.maven:mowzies-mobs-250498:${mowzie}")
-            runtimeOnly fg.deobf("curse.maven:geckolib-388172:${gecko}")
-            playtestMods "curse.maven:mowzies-mobs-250498:${mowzie}"
-            playtestMods "curse.maven:geckolib-388172:${gecko}"
-        }
+    }
+    if (project.hasProperty('withMowzies')) {
+        def mowzies = 'curse.maven:mowzies-mobs-250498:4120133'
+        runtimeOnly fg.deobf(mowzies)
+        playtestMods mowzies
+    }
+    if (project.hasProperty('withAquamirae') || project.hasProperty('withMowzies')) {
+        runtimeOnly fg.deobf(geckolib)
+        playtestMods geckolib
     }
 }
 tasks.named('processResources', ProcessResources).configure {
@@ -139,11 +141,11 @@ tasks.named('processResources', ProcessResources).configure {
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = minecraft_version == '1.16.5' ? 8 : 17
+    options.release = 8
 }
 tasks.matching { it.name in ['runClient', 'runServer'] }.configureEach {
     javaLauncher = javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(minecraft_version == '1.16.5' ? 8 : 17)
+        languageVersion = JavaLanguageVersion.of(8)
     }
 }
 tasks.named('jar', Jar).configure {
