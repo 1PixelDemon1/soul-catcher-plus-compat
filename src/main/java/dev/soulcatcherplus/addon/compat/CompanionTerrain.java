@@ -23,7 +23,9 @@ public final class CompanionTerrain {
         if (type == null) return false;
         String mod = type.getNamespace();
         return mod.equals("twilightforest") || mod.equals("aquamirae") || mod.equals("ob_aquamirae")
-            || mod.equals("mowziesmobs");
+            || mod.equals("mowziesmobs") || mod.equals("cataclysm")
+            || (mod.equals("mutantmonsters")
+                && (type.getPath().equals("mutant_creeper") || type.getPath().equals("creeper_minion")));
     }
 
     public static boolean protectsTerrain(Entity source) {
@@ -34,7 +36,7 @@ public final class CompanionTerrain {
     }
 
     public static void protectAttack(Entity attack, Entity source) {
-        if (isProtectedSoul(source)) attack.getPersistentData().putBoolean(PROTECTED_ATTACK, true);
+        if (protectsTerrain(source)) attack.getPersistentData().putBoolean(PROTECTED_ATTACK, true);
     }
 
     @SubscribeEvent

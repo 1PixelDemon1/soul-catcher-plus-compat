@@ -25,7 +25,7 @@ if (!coreJar.isFile() || !coreJar.name.toLowerCase().endsWith('.jar')) {
 }
 
 // Maven expects exact restrictions in ascending version order.
-def compatibleCoreVersions = ["1.3.0+${minecraft_version}".toString(), "1.3.0-prerelease+${minecraft_version}".toString(), core_version.toString()].unique()
+def compatibleCoreVersions = ["1.3.0+${minecraft_version}".toString(), "1.3.0-prerelease+${minecraft_version}".toString(), "1.3.0.1+${minecraft_version}".toString(), core_version.toString()].unique()
 def coreVersionRange = compatibleCoreVersions.collect { "[${it}]" }.join(',')
 
 // Check the actual mod metadata, independently of the selected filename.
@@ -89,41 +89,26 @@ configurations { playtestMods { transitive = false } }
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf(coreDependency)
-    compileOnly fg.deobf('curse.maven:the-twilight-forest-227639:5468648')
-    compileOnly fg.deobf('curse.maven:ice-and-fire-dragons-264231:5633453')
-    compileOnly fg.deobf('curse.maven:citadel-331936:7476570')
+    def twilight = 'curse.maven:the-twilight-forest-227639:5468648'
+    def iceAndFire = 'curse.maven:ice-and-fire-dragons-264231:5633453'
+    def citadel = 'curse.maven:citadel-331936:7476570'
+    compileOnly fg.deobf(twilight)
+    compileOnly fg.deobf(iceAndFire)
+    compileOnly fg.deobf(citadel)
     if (project.hasProperty('withIceAndFire')) {
-        ['curse.maven:ice-and-fire-dragons-264231:5633453', 'curse.maven:citadel-331936:7476570'].each { mod ->
+        [iceAndFire, citadel].each { mod ->
             runtimeOnly fg.deobf(mod)
             playtestMods mod
         }
     }
-    if (minecraft_version == '1.16.5') {
-        annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
-        compileOnly 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
-        if (project.hasProperty('withTwilightForest')) {
-            runtimeOnly fg.deobf('curse.maven:the-twilight-forest-227639:3575220')
-            playtestMods 'curse.maven:the-twilight-forest-227639:3575220'
-        }
-        if (project.hasProperty('withAquamirae')) {
-            ['maven.modrinth:8BmcQJ2H:UQGoJDhn', 'curse.maven:aquamirae-536254:4420334', 'curse.maven:obscure-api-638417:4420298'].each { mod ->
-                runtimeOnly fg.deobf(mod)
-                playtestMods mod
-            }
-        }
-    } else {
-        if (project.hasProperty('withTwilightForest')) {
-            def twilight = minecraft_version == '1.19.2' ? '4389567' : '5468648'
-            runtimeOnly fg.deobf("curse.maven:the-twilight-forest-227639:${twilight}")
-            playtestMods "curse.maven:the-twilight-forest-227639:${twilight}"
-        }
-        if (project.hasProperty('withMowzies')) {
-            def mowzie = minecraft_version == '1.19.2' ? '5180680' : '7815705'
-            def gecko = minecraft_version == '1.19.2' ? '4407241' : '7553267'
-            runtimeOnly fg.deobf("curse.maven:mowzies-mobs-250498:${mowzie}")
-            runtimeOnly fg.deobf("curse.maven:geckolib-388172:${gecko}")
-            playtestMods "curse.maven:mowzies-mobs-250498:${mowzie}"
-            playtestMods "curse.maven:geckolib-388172:${gecko}"
+    if (project.hasProperty('withTwilightForest')) {
+        runtimeOnly fg.deobf(twilight)
+        playtestMods twilight
+    }
+    if (project.hasProperty('withMowzies')) {
+        ['curse.maven:mowzies-mobs-250498:7815705', 'curse.maven:geckolib-388172:7553267'].each { mod ->
+            runtimeOnly fg.deobf(mod)
+            playtestMods mod
         }
     }
 }
@@ -133,11 +118,11 @@ tasks.named('processResources', ProcessResources).configure {
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = minecraft_version == '1.16.5' ? 8 : 17
+    options.release = 17
 }
 tasks.matching { it.name in ['runClient', 'runServer'] }.configureEach {
     javaLauncher = javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(minecraft_version == '1.16.5' ? 8 : 17)
+        languageVersion = JavaLanguageVersion.of(17)
     }
 }
 tasks.named('jar', Jar).configure {
