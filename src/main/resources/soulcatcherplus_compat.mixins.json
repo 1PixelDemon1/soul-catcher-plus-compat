@@ -17,11 +17,24 @@
     "IceAndFireSeaSerpentMixin",
     "IceAndFireDeathWormMixin",
     "IceAndFireSirenMixin",
-    "IceAndFireSirenCharmMixin"
+    "IceAndFireSirenCharmMixin",
+    "CataclysmBossTargetsMixin",
+    "CataclysmLavaBombMixin",
+    "CataclysmHarbingerHeadsMixin",
+    "CataclysmLeviathanTerrainMixin",
+    "CataclysmLeviathanBeamsMixin",
+    "CataclysmLeviathanBeamPortalMixin",
+    "CataclysmLeviathanRiftMixin",
+    "MeetYourFightBossSpawnMixin",
+    "MutantCreeperDeathPullMixin",
+    "MutantSkeletonDeathMixin"
   ],
   "client": [
     "client.AquamiraeCompanionMusicMixin",
-    "client.IceAndFireDragonPreviewMixin"
+    "client.IceAndFireDragonPreviewMixin",
+    "client.MeetYourFightBossMusicMixin",
+    "client.CataclysmBossMusicMixin",
+    "client.CataclysmBossSoundMixin"
   ],
   "injectors": {
     "defaultRequire": 1
