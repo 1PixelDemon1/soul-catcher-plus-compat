@@ -4,6 +4,12 @@
   "package": "dev.soulcatcherplus.addon.compat.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "CataclysmBossTargetsMixin",
+    "CataclysmIgnisMixin",
+    "CataclysmLavaBombMixin",
+    "MeetYourFightBossSpawnMixin",
+    "MutantCreeperDeathPullMixin",
+    "MutantSkeletonDeathMixin",
     "MowzieAreaTargetsMixin",
     "AquamiraeMazeMotherTerrainMixin",
     "MowzieIceBreathTerrainMixin",
@@ -22,6 +28,8 @@
   ],
   "client": [
     "client.AquamiraeCompanionMusicMixin",
+    "client.CataclysmBossMusicMixin",
+    "client.MeetYourFightBossMusicMixin",
     "client.IceAndFireDragonPreviewMixin"
   ],
   "injectors": {
