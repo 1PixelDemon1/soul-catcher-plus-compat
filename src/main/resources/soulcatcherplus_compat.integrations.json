@@ -1,0 +1,28 @@
+{
+  "aquamirae": {
+    "modIds": [
+      "aquamirae",
+      "ob_aquamirae"
+    ],
+    "mixins": [],
+    "client": [
+      "client.AquamiraeCompanionMusicMixin"
+    ]
+  },
+  "mowziesmobs": {
+    "modIds": [
+      "mowziesmobs"
+    ],
+    "mixins": [
+      "MowzieAreaTargetsMixin"
+    ],
+    "client": []
+  },
+  "twilightforest": {
+    "modIds": [
+      "twilightforest"
+    ],
+    "mixins": [],
+    "client": []
+  }
+}
