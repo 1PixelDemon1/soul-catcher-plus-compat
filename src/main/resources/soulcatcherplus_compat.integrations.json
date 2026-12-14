@@ -1,0 +1,91 @@
+{
+  "aquamirae": {
+    "modIds": [
+      "aquamirae",
+      "ob_aquamirae"
+    ],
+    "mixins": [
+      "AquamiraeMazeMotherTerrainMixin"
+    ],
+    "client": [
+      "client.AquamiraeCompanionMusicMixin"
+    ]
+  },
+  "cataclysm": {
+    "modIds": [
+      "cataclysm"
+    ],
+    "mixins": [
+      "CataclysmBossTargetsMixin",
+      "CataclysmIgnisMixin",
+      "CataclysmLavaBombMixin"
+    ],
+    "client": [
+      "client.CataclysmBossMusicMixin"
+    ]
+  },
+  "iceandfire": {
+    "modIds": [
+      "iceandfire"
+    ],
+    "mixins": [
+      "IceAndFireDragonDestructionMixin",
+      "IceAndFireSeaSerpentMixin",
+      "IceAndFireDeathWormMixin",
+      "IceAndFireSirenMixin",
+      "IceAndFireSirenCharmMixin"
+    ],
+    "client": [
+      "client.IceAndFireDragonPreviewMixin"
+    ]
+  },
+  "meetyourfight": {
+    "modIds": [
+      "meetyourfight"
+    ],
+    "mixins": [
+      "MeetYourFightBossSpawnMixin"
+    ],
+    "client": [
+      "client.MeetYourFightBossMusicMixin"
+    ]
+  },
+  "mowziesmobs": {
+    "modIds": [
+      "mowziesmobs"
+    ],
+    "mixins": [
+      "MowzieAreaTargetsMixin",
+      "MowzieIceBreathTerrainMixin"
+    ],
+    "client": []
+  },
+  "mutantbeasts": {
+    "modIds": [
+      "mutantbeasts"
+    ],
+    "mixins": [
+      "MutantCreeperDeathPullMixin",
+      "MutantSkeletonDeathMixin"
+    ],
+    "client": []
+  },
+  "twilightforest": {
+    "modIds": [
+      "twilightforest"
+    ],
+    "mixins": [
+      "TwilightLichMinionAccess",
+      "TwilightLichSummonMixin",
+      "TwilightLichMinionSearchMixin",
+      "TwilightLichShadowsMixin",
+      "TwilightTerrainMixin",
+      "TwilightBossPeacefulMixin",
+      "TwilightSnowQueenShieldCollisionMixin",
+      "TwilightSnowQueenIceShieldMixin",
+      "TwilightFallingIceLandingMixin",
+      "TwilightUrGhastSummonMixin"
+    ],
+    "client": []
+  }
+}
