@@ -4,6 +4,17 @@
 
 No changes yet.
 
+## 1.4.0 — 2026-12-14
+
+Local stable release for all four maintained Forge targets.
+
+- Add default-enabled integration switches in `config/soulcatcherplus-compat.properties`, applied after restart. Select optional common/client Mixin groups from the manifest using mod discovery and readable target classes.
+- Log absent/disabled/skipped hooks and adapter-registration failures; attribute terrain protection to its originating integration so switches are respected.
+- Preserve supported owned Twilight bosses through native Peaceful despawn overrides, and correct owned Snow Queen shield damage/collisions against players and allies.
+- Retain the prerelease's version-specific Cataclysm, Meet Your Fight, Mutant Beasts/Monsters and 1.20.1 Mutant More hooks, alongside existing integrations. No matching creature integration or Forge Patchouli support is certified for 26.3.
+
+All eight core/addon `build -x test` runs and 16 runtime/sources archive checks passed. Four isolated packaged core/Compat pair clients passed startup and normal exit 0 on the target Forge versions without external creature mods or opening worlds. These checks do not verify native integrations or in-game configuration behavior. No gameplay, multiplayer, automated tests, GameTests, UI automation, dedicated-server, or minimum-Forge checks are claimed. See [release notes](docs/releases/1.4.0.md).
+
 ## 1.2.3 — 2026-11-13
 
 Standalone addon builds require core 1.2.3 for Minecraft 1.16.5/1.19.2/1.20.1/26.3; Forge targets are 36.2.42/43.5.0/47.4.28/66.1.0 with Java 8/17/17/25.
