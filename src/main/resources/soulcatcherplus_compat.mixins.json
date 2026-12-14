@@ -1,38 +1,10 @@
 {
-  "required": true,
+  "required": false,
   "minVersion": "0.8",
   "package": "dev.soulcatcherplus.addon.compat.mixin",
   "compatibilityLevel": "JAVA_8",
-  "mixins": [
-    "CataclysmBossTargetsMixin",
-    "CataclysmIgnisMixin",
-    "CataclysmLavaBombMixin",
-    "MeetYourFightBossSpawnMixin",
-    "MutantCreeperDeathPullMixin",
-    "MutantSkeletonDeathMixin",
-    "MowzieAreaTargetsMixin",
-    "AquamiraeMazeMotherTerrainMixin",
-    "MowzieIceBreathTerrainMixin",
-    "IceAndFireDragonDestructionMixin",
-    "IceAndFireSeaSerpentMixin",
-    "IceAndFireDeathWormMixin",
-    "TwilightLichMinionAccess",
-    "TwilightLichSummonMixin",
-    "TwilightLichMinionSearchMixin",
-    "TwilightLichShadowsMixin",
-    "TwilightTerrainMixin",
-    "TwilightFallingIceLandingMixin",
-    "TwilightUrGhastSummonMixin",
-    "IceAndFireSirenMixin",
-    "IceAndFireSirenCharmMixin"
-  ],
-  "client": [
-    "client.AquamiraeCompanionMusicMixin",
-    "client.CataclysmBossMusicMixin",
-    "client.MeetYourFightBossMusicMixin",
-    "client.IceAndFireDragonPreviewMixin"
-  ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "plugin": "dev.soulcatcherplus.addon.compat.CompatMixinPlugin"
 }

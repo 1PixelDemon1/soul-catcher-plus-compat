@@ -14,28 +14,52 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Blocks terrain damage from supported companion integrations and their attacks. */
 public final class CompanionTerrain {
-    // Retain the existing key for Twilight Forest attacks already saved in worlds.
-    private static final String PROTECTED_ATTACK = "scp_compat_twilight_protected_attack";
+    // Older builds stored a boolean without the originating integration.
+    private static final String LEGACY_PROTECTED_ATTACK = "scp_compat_twilight_protected_attack";
+    private static final String ATTACK_INTEGRATION = "scp_compat_attack_integration";
 
     public static boolean isProtectedSoul(Entity entity) {
-        if (entity == null || !CompanionBrain.isSoul(entity)) return false;
+        String id = soulIntegration(entity);
+        return id != null && IntegrationSettings.enabled(id);
+    }
+
+    private static String soulIntegration(Entity entity) {
+        if (entity == null || !CompanionBrain.isSoul(entity)) return null;
         var type = ForgeRegistries.ENTITIES.getKey(entity.getType());
-        if (type == null) return false;
-        String mod = type.getNamespace();
-        return mod.equals("twilightforest") || mod.equals("aquamirae") || mod.equals("ob_aquamirae")
-            || mod.equals("mowziesmobs")
-            || (mod.equals("mutantbeasts") && (type.getPath().equals("mutant_creeper") || type.getPath().equals("creeper_minion")));
+        if (type == null) return null;
+        String id = IntegrationSettings.idForMod(type.getNamespace());
+        if (id == null) return null;
+        if (id.equals("twilightforest") || id.equals("aquamirae") || id.equals("mowziesmobs")) return id;
+        if (id.equals("mutantbeasts") && (type.getPath().equals("mutant_creeper") || type.getPath().equals("creeper_minion"))) return id;
+        return null;
+    }
+
+    private static String attackIntegration(Entity source) {
+        String saved = source.getPersistentData().getString(ATTACK_INTEGRATION);
+        if (!saved.isEmpty()) return saved;
+        String id = soulIntegration(source);
+        if (id == null && source instanceof ProjectileEntity projectile) id = soulIntegration(projectile.getOwner());
+        if (id == null && source.getPersistentData().getBoolean(LEGACY_PROTECTED_ATTACK)) {
+            var type = ForgeRegistries.ENTITIES.getKey(source.getType());
+            if (type != null) id = IntegrationSettings.idForMod(type.getNamespace());
+        }
+        return id;
     }
 
     public static boolean protectsTerrain(Entity source) {
-        if (isProtectedSoul(source)) return true;
-        if (source != null && source.getPersistentData().getBoolean(PROTECTED_ATTACK)) return true;
-        return source instanceof ProjectileEntity projectile
-            && isProtectedSoul(projectile.getOwner());
+        if (source == null) return false;
+        String id = attackIntegration(source);
+        if (id != null) return IntegrationSettings.enabled(id);
+        // Keep old unattributed projectiles safe unless an installed integration was switched off.
+        return source.getPersistentData().getBoolean(LEGACY_PROTECTED_ATTACK)
+            && !IntegrationSettings.hasDisabledInstalledIntegration();
     }
 
     public static void protectAttack(Entity attack, Entity source) {
-        if (isProtectedSoul(source)) attack.getPersistentData().putBoolean(PROTECTED_ATTACK, true);
+        if (source == null) return;
+        String id = attackIntegration(source);
+        if (id != null && IntegrationSettings.enabled(id)) attack.getPersistentData().putString(ATTACK_INTEGRATION, id);
+        else if (id == null && protectsTerrain(source)) attack.getPersistentData().putBoolean(LEGACY_PROTECTED_ATTACK, true);
     }
 
     @SubscribeEvent
