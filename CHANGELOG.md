@@ -4,6 +4,13 @@
 
 No changes yet.
 
+## 1.5.0-prerelease
+
+- Target the matching Soul Catcher Plus 1.5.0-prerelease runtime JAR on Forge 1.16.5, 1.19.2, 1.20.1 and 26.3.
+- Retain the 1.4.0 integration set and configuration. Creature mods remain optional and are installed separately. Integration support on 26.3 remains unverified.
+
+See the [prerelease notes](docs/releases/1.5.0-prerelease.md) for installation and validation details.
+
 ## 1.4.0 — 2026-12-14
 
 Stable public release for all four maintained Forge targets.
