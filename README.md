@@ -11,8 +11,8 @@ Optional creature integrations for [Soul Catcher Plus](https://github.com/1Pixel
 | 1.20.1 | `forge/1.20.1` | 47.4.28 | 47.1.4 | 17 |
 | 26.3 | `forge/26.3` | 66.1.0 | 66.0.0 | 25 |
 
-[Compat 1.4.0](docs/releases/1.4.0.md) accepts Soul Catcher Plus 1.4.0, 1.3.0.1, 1.3.0 and 1.3.0-prerelease for the same Minecraft version.
-Use the matching 1.4.0 pair for Soul Wyrm support.
+[Compat 1.5.0-prerelease](docs/releases/1.5.0-prerelease.md) accepts Soul Catcher Plus 1.5.0-prerelease, 1.4.0, 1.3.0.1, 1.3.0 and 1.3.0-prerelease for the same Minecraft version.
+Use the matching 1.5.0-prerelease pair to try the latest changes.
 
 ## Disabling one integration
 
@@ -57,7 +57,7 @@ Choose the branch, then run `python scripts/bootstrap.py` or configure a JDK man
 Copy `local.properties.example` to ignored `local.properties`. Set `soulcatcherplusJar` to an installable core JAR matching the branch. Windows paths accept forward slashes.
 
 ```properties
-soulcatcherplusJar=C:/Minecraft/mods/soulcatcherplus-1.4.0+1.16.5.jar
+soulcatcherplusJar=C:/Minecraft/mods/soulcatcherplus-1.5.0-prerelease+1.16.5.jar
 ```
 
 Set the path before importing Gradle into the IDE. The core JAR provides compile-time API signatures and is loaded in the development game. The legacy builds use ForgeGradle to remap the JAR by content hash. The 26.3 build uses the unobfuscated JAR directly. Rebuild or replace the configured JAR to pick up core changes.
@@ -68,7 +68,7 @@ Set the path before importing Gradle into the IDE. The core JAR provides compile
 .\scripts\gradle.ps1 runServer
 ```
 
-Use `-PsoulcatcherplusJar=C:/Minecraft/mods/soulcatcherplus-1.4.0+1.16.5.jar` to override the local setting. Add `--offline` once the selected dependencies are cached. `JAVA_HOME`, `GRADLE_USER_HOME`, and `SOULCATCHER_GAME_JAVA` on 1.16.5 can select local tooling.
+Use `-PsoulcatcherplusJar=C:/Minecraft/mods/soulcatcherplus-1.5.0-prerelease+1.16.5.jar` to override the local setting. Add `--offline` once the selected dependencies are cached. `JAVA_HOME`, `GRADLE_USER_HOME`, and `SOULCATCHER_GAME_JAVA` on 1.16.5 can select local tooling.
 
 - On 1.16.5, optional run flags are `-PwithIceAndFire`, `-PwithTwilightForest`, `-PwithMowzies`, `-PwithAquamirae`, and `-PwithCataclysm`.
 - On 1.19.2 and 1.20.1, optional run flags are `-PwithIceAndFire`, `-PwithTwilightForest`, and `-PwithMowzies`.
@@ -77,7 +77,7 @@ Runtime JARs are written to `build/<minecraft-version>/libs/`. The legacy `playt
 
 ## Release validation
 
-Both mods were built and launched together on each listed Forge build target.
-See the [release notes](docs/releases/1.4.0.md) for the scope of these checks.
+Use the same Minecraft version for both JARs.
+See the [release notes](docs/releases/1.5.0-prerelease.md) for the scope of these checks.
 
 [MIT](LICENSE)
