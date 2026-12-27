@@ -1,71 +1,29 @@
 {
   "aquamirae": {
     "modIds": [
-      "aquamirae",
-      "ob_aquamirae"
+      "aquamirae"
     ],
     "mixins": [
       "AquamiraeMazeMotherTerrainMixin"
     ],
-    "client": [
-      "client.AquamiraeCompanionMusicMixin"
-    ]
-  },
-  "cataclysm": {
-    "modIds": [
-      "cataclysm"
-    ],
-    "mixins": [
-      "CataclysmBossTargetsMixin",
-      "CataclysmLavaBombMixin",
-      "CataclysmHarbingerHeadsMixin",
-      "CataclysmLeviathanTerrainMixin",
-      "CataclysmLeviathanBeamsMixin",
-      "CataclysmLeviathanBeamPortalMixin",
-      "CataclysmLeviathanRiftMixin"
-    ],
-    "client": [
-      "client.CataclysmBossMusicMixin",
-      "client.CataclysmBossSoundMixin"
-    ]
+    "client": []
   },
   "iceandfire": {
     "modIds": [
-      "iceandfire"
+      "iceandfire_fabric"
     ],
     "mixins": [
       "IceAndFireDragonDestructionMixin",
-      "IceAndFireSeaSerpentMixin",
+      "IceAndFireBlockBreakingMixin",
       "IceAndFireDeathWormMixin",
       "IceAndFireSirenMixin",
-      "IceAndFireSirenCharmMixin",
-      "IceAndFireLegacySirenCharmMixin"
+      "IceAndFireLegacySirenCharmMixin",
+      "IceAndFireBlockLaunchMixin",
+      "IceAndFireForageMixin"
     ],
     "client": [
       "client.IceAndFireDragonPreviewMixin"
     ]
-  },
-  "meetyourfight": {
-    "modIds": [
-      "meetyourfight"
-    ],
-    "mixins": [
-      "MeetYourFightBossSpawnMixin"
-    ],
-    "client": [
-      "client.MeetYourFightBossMusicMixin"
-    ]
-  },
-  "mowziesmobs": {
-    "modIds": [
-      "mowziesmobs"
-    ],
-    "mixins": [
-      "MowzieAreaTargetsMixin",
-      "MowzieIceBreathTerrainMixin",
-      "MowzieElokosaTerrainMixin"
-    ],
-    "client": []
   },
   "mutantmonsters": {
     "modIds": [
@@ -74,15 +32,6 @@
     "mixins": [
       "MutantCreeperDeathPullMixin",
       "MutantSkeletonDeathMixin"
-    ],
-    "client": []
-  },
-  "mutantmore": {
-    "modIds": [
-      "mutantmore"
-    ],
-    "mixins": [
-      "MutantMoreWitherSkeletonDeathMixin"
     ],
     "client": []
   },
@@ -98,7 +47,11 @@
       "TwilightSnowQueenShieldCollisionMixin",
       "TwilightSnowQueenIceShieldMixin",
       "TwilightFallingIceLandingMixin",
-      "TwilightUrGhastSummonMixin"
+      "TwilightUrGhastSummonMixin",
+      "TwilightNagaTerrainMixin",
+      "TwilightChargeTerrainMixin",
+      "TwilightBorerTerrainMixin",
+      "TwilightRedcapTerrainMixin"
     ],
     "client": []
   }

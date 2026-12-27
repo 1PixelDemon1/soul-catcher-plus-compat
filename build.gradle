@@ -1,141 +1,60 @@
 plugins {
-    id 'java'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'net.fabricmc.fabric-loom-remap' version '1.20.2'
 }
 
+group = 'dev.soulcatcherplus.addon'
 version = mod_version
-group = 'dev.soulcatcherplus'
-base { archivesName = 'soulcatcherplus-compat' }
-layout.buildDirectory = layout.projectDirectory.dir("build/${minecraft_version}")
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(17)
-    withSourcesJar()
-}
+java.withSourcesJar()
+base.archivesName = 'soulcatcherplus-compat-fabric'
+layout.buildDirectory.set(layout.projectDirectory.dir("build/fabric/${minecraft_version}"))
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
-def localSettings = new Properties()
-def localSettingsFile = file('local.properties')
-if (localSettingsFile.isFile()) localSettingsFile.withReader('UTF-8') { localSettings.load(it) }
-def corePath = providers.gradleProperty('soulcatcherplusJar').getOrElse(localSettings.getProperty('soulcatcherplusJar', ''))
-if (!corePath.trim()) {
-    throw new GradleException('Set soulcatcherplusJar in local.properties (see local.properties.example), or pass -PsoulcatcherplusJar=<path>.')
-}
-def coreJar = file(corePath)
-if (!coreJar.isFile() || !coreJar.name.toLowerCase().endsWith('.jar')) {
-    throw new GradleException("Soul Catcher Plus JAR not found: ${coreJar}. Use an installable JAR, not a sources/dev JAR.")
-}
-
-// Maven expects exact restrictions in ascending version order.
-def compatibleCoreVersions = ["1.3.0+${minecraft_version}".toString(), "1.3.0-prerelease+${minecraft_version}".toString(), "1.3.0.1+${minecraft_version}".toString(), "1.4.0+${minecraft_version}".toString(), core_version.toString()].unique()
-def coreVersionRange = compatibleCoreVersions.collect { "[${it}]" }.join(',')
-
-// Check the actual mod metadata, independently of the selected filename.
-new java.util.jar.JarFile(coreJar).withCloseable { archive ->
-    def entry = archive.getJarEntry('META-INF/mods.toml')
-    if (entry == null) throw new GradleException('The selected JAR has no Forge mod metadata.')
-    def metadata = archive.getInputStream(entry).withCloseable { it.getText('UTF-8') }
-    def coreModVersion = null
-    def modTables = metadata =~ /(?ms)^\s*\[\[mods\]\]\s*(.*?)(?=^\s*\[\[|\z)/
-    modTables.each { table ->
-        if (table[1] =~ /(?m)^\s*modId\s*=\s*["']soulcatcherplus["']/) {
-            def versionField = table[1] =~ /(?m)^\s*version\s*=\s*["']([^"']+)["']/
-            if (versionField.find()) coreModVersion = versionField.group(1)
-        }
-    }
-    if (coreModVersion == '${file.jarVersion}') coreModVersion = archive.manifest?.mainAttributes?.getValue('Implementation-Version')
-    if (!compatibleCoreVersions.contains(coreModVersion)) {
-        throw new GradleException("Expected Soul Catcher Plus ${compatibleCoreVersions.join(" or ")} for Minecraft ${minecraft_version}; selected JAR declares ${coreModVersion ?: 'no soulcatcherplus mod'}.")
-    }
-}
-
-// A content-based dependency version invalidates ForgeGradle's remap cache when
-// a locally rebuilt JAR replaces an older file with the same name and mod version.
-def coreDigest = java.security.MessageDigest.getInstance('SHA-256')
-coreJar.withInputStream { stream ->
-    byte[] buffer = new byte[65536]
-    int count
-    while ((count = stream.read(buffer)) != -1) coreDigest.update(buffer, 0, count)
-}
-def coreHash = coreDigest.digest().encodeHex().toString()
-def coreArtifact = coreJar.name.substring(0, coreJar.name.length() - 4)
-def coreDependency = "local.soulcatcherplus:${coreArtifact}:${coreHash}"
-
-minecraft {
-    mappings channel: 'official', version: minecraft_version
-    copyIdeResources = true
+loom {
     runs {
-        configureEach {
-            workingDirectory project.file("run/${minecraft_version}")
-            property 'forge.logging.console.level', 'info'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${layout.buildDirectory.get().asFile}/createSrgToMcp/output.srg"
-            args '--mixin', 'soulcatcherplus_compat.mixins.json'
-            mods { soulcatcherplus_compat { source sourceSets.main } }
+        client {
+            runDir "run-client/fabric/${minecraft_version}"
+            // Offline UUIDs depend on the name. Keep the same soul owner across launches.
+            programArgs '--username', providers.gradleProperty('soulDevUsername').getOrElse('SoulTester')
         }
-        client { workingDirectory project.file("run-client/${minecraft_version}") }
-        server { args '--nogui' }
+        server { runDir "run/fabric/${minecraft_version}" }
     }
 }
-repositories {
-    flatDir {
-        dirs coreJar.parentFile
-        content { includeGroup 'local.soulcatcherplus' }
-    }
-    maven { url = 'https://libraries.minecraft.net' }
-    mavenCentral()
-    maven { url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
-    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+
+def local = new Properties()
+if (file('local.properties').exists()) file('local.properties').withInputStream { local.load(it) }
+def corePath = findProperty('soulcatcherplusJar') ?: local.getProperty('soulcatcherplusJar')
+if (!corePath || !file(corePath).isFile()) throw new GradleException('Set soulcatcherplusJar in local.properties')
+def core = file(corePath)
+new java.util.zip.ZipFile(core).withCloseable { zip ->
+    def metadata = zip.getEntry('fabric.mod.json')
+    if (!metadata) throw new GradleException('Expected a Fabric core JAR')
+    def mod = new groovy.json.JsonSlurper().parse(zip.getInputStream(metadata))
+    if (mod.id != 'soulcatcherplus' || mod.version != core_version || mod.depends.minecraft != minecraft_version)
+        throw new GradleException("Expected Soul Catcher Plus Fabric ${core_version}")
 }
-configurations { playtestMods { transitive = false } }
+def digest = java.security.MessageDigest.getInstance('SHA-256').digest(core.bytes).encodeHex()
+def cachedCore = file(".tools/core/soulcatcherplus-${digest}.jar")
+cachedCore.parentFile.mkdirs()
+if (!cachedCore.exists()) java.nio.file.Files.copy(core.toPath(), cachedCore.toPath())
+
+apply from: 'scripts/fabric-mods.gradle'
+
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    implementation fg.deobf(coreDependency)
-    def twilight = 'curse.maven:the-twilight-forest-227639:5468648'
-    def iceAndFire = 'curse.maven:ice-and-fire-dragons-264231:5633453'
-    def citadel = 'curse.maven:citadel-331936:7476570'
-    compileOnly fg.deobf(twilight)
-    compileOnly fg.deobf(iceAndFire)
-    compileOnly fg.deobf(citadel)
-    if (project.hasProperty('withIceAndFire')) {
-        [iceAndFire, citadel].each { mod ->
-            runtimeOnly fg.deobf(mod)
-            playtestMods mod
-        }
-    }
-    if (project.hasProperty('withTwilightForest')) {
-        runtimeOnly fg.deobf(twilight)
-        playtestMods twilight
-    }
-    if (project.hasProperty('withMowzies')) {
-        ['curse.maven:mowzies-mobs-250498:7815705', 'curse.maven:geckolib-388172:7553267'].each { mod ->
-            runtimeOnly fg.deobf(mod)
-            playtestMods mod
-        }
-    }
+    modImplementation files(cachedCore)
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 }
-tasks.named('processResources', ProcessResources).configure {
-    inputs.properties(mod_version: mod_version, core_version_range: coreVersionRange)
-    filesMatching('META-INF/mods.toml') { expand mod_version: mod_version, core_version_range: coreVersionRange }
-}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 17
+    options.compilerArgs += ['-Xmaxerrs', '1000']
 }
-tasks.matching { it.name in ['runClient', 'runServer'] }.configureEach {
-    javaLauncher = javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(17)
-    }
-}
-tasks.named('jar', Jar).configure {
-    manifest { attributes 'Implementation-Version': mod_version, 'MixinConfigs': 'soulcatcherplus_compat.mixins.json' }
-    finalizedBy 'reobfJar'
-}
-tasks.register('playtestZip', Zip) {
-    group = 'build'
-    description = 'Packages the addon, configured original core JAR and selected playtest dependencies.'
-    dependsOn 'reobfJar'
-    archiveFileName = "soulcatcherplus-compat-${minecraft_version}-playtest.zip"
-    destinationDirectory = layout.buildDirectory.dir('playtest')
-    from(tasks.named('jar')) { into 'mods' }
-    from(coreJar) { into 'mods' }
-    from(configurations.playtestMods) { into 'mods' }
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'core_version', core_version
+    filesMatching('fabric.mod.json') { expand(version: project.version, core_version: core_version) }
 }

@@ -12,10 +12,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Pseudo
-@Mixin(targets = "twilightforest.entity.boss.SnowQueen", remap = false)
+@Mixin(targets = "twilightforest.entity.boss.SnowQueen")
 public abstract class TwilightSnowQueenShieldCollisionMixin {
-    @Inject(method = "applyShieldCollision(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;)V",
-        at = @At("HEAD"), cancellable = true, remap = false, require = 0)
+    @Inject(method = "applyShieldCollision",
+        at = @At("HEAD"), cancellable = true, require = 0)
     private void soulcatcherplus$passThroughAllies(Entity shield, Entity target, CallbackInfo callback) {
         Mob queen = (Mob)(Object)this;
         if (CompanionBrain.isSoul(queen) && (target instanceof Player || CompanionBrain.isSoul(target)

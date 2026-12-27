@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 package dev.soulcatcherplus.addon.compat.mixin;
 
+import com.iafabric.entity.EntitySiren;
 import dev.soulcatcherplus.companion.CompanionBrain;
-import com.github.alexthe666.iceandfire.entity.EntitySiren;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Native attack animations show the monster form; idle/chasing souls keep the calm appearance. */
 @Pseudo
-@Mixin(targets = "com.github.alexthe666.iceandfire.entity.EntitySiren", remap = false)
+@Mixin(targets = "com.iafabric.entity.EntitySiren")
 public abstract class IceAndFireSirenMixin {
-    @Inject(method = "isAgressive()Z", at = @At("RETURN"), cancellable = true, remap = false)
+    @Inject(method = "isAgressive()Z", at = @At("RETURN"), cancellable = true)
     private void soulcatcherplus$gentleAppearance(CallbackInfoReturnable<Boolean> callback) {
         EntitySiren siren = (EntitySiren)(Object)this;
         if (siren.level().isClientSide && CompanionBrain.isSoul(siren)) {

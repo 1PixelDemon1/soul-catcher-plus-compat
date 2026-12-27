@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.objectweb.asm.ClassReader;
@@ -40,7 +39,7 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
             }
 
             List<String> candidates = new ArrayList<>(integration.definition.mixins);
-            if (FMLEnvironment.dist.isClient()) candidates.addAll(integration.definition.client);
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT) candidates.addAll(integration.definition.client);
             int start = enabled.size();
             for (String mixin : candidates) {
                 if (hasTarget(mixin)) enabled.add(mixin);

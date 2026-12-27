@@ -1,26 +1,17 @@
 // SPDX-License-Identifier: MIT
 package dev.soulcatcherplus.addon.compat;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.minecraft.world.entity.projectile.Projectile;
 
-/** Combined development addon; all third-party creature mods remain optional. */
-@Mod(CompatAddon.ID)
-public final class CompatAddon {
-    public static final String ID = "soulcatcherplus_compat";
-
-    public CompatAddon() {
-        FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
-    }
-
-    private void setup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            MinecraftForge.EVENT_BUS.register(CompanionTerrain.class);
-            IntegrationSettings.register("iceandfire", () -> IceAndFireCompat.register());
-            IntegrationSettings.register("twilightforest", () -> TwilightForestCompat.register());
-            org.apache.logging.log4j.LogManager.getLogger().info("Soul Catcher Plus integration addon initialized");
+public final class CompatAddon implements ModInitializer {
+    @Override public void onInitialize() {
+        IntegrationSettings.register("iceandfire", () -> IceAndFireCompat.register());
+        IntegrationSettings.register("twilightforest", () -> TwilightForestCompat.register());
+        ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (entity instanceof Projectile projectile)
+                CompanionTerrain.protectAttack(projectile, projectile.getOwner());
         });
     }
 }

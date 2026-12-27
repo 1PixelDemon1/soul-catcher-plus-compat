@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: MIT
+// Loom removes nested mods from remapped metadata. Expose them separately in development.
+def pins = new groovy.json.JsonSlurper().parse(file('scripts/fabric-mods.json'))
+def jarFor = { id ->
+    def jar = file(".tools/fabric-mods/${pins[id].file}")
+    if (!jar.isFile()) throw new GradleException("Missing ${jar.name}. Run python scripts/bootstrap.py")
+    jar
+}
+def extracted = file('.tools/nested')
+extracted.mkdirs()
+def children = { File jar ->
+    new java.util.zip.ZipFile(jar).withCloseable { zip ->
+        def meta = new groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry('fabric.mod.json')))
+        (meta.jars ?: []).collect { child ->
+            def entry = zip.getEntry(child.file)
+            def target = new File(extracted, "${entry.crc}-${new File(entry.name).name}")
+            if (!target.exists()) zip.getInputStream(entry).withCloseable { input -> target.bytes = input.bytes }
+            target
+        }
+    }
+}
+
+def forest = jarFor('twilightforest')
+def api = children(forest).findAll { it.name ==~ /[0-9]+-(entity|lazy_registration)-[0-9].*jar/ }
+dependencies.modCompileOnly files([forest, jarFor('iceandfire_fabric'), jarFor('mutantmonsters')] + api)
+
+def selected = [:]
+def enable = { flag, ids ->
+    if (project.hasProperty(flag)) ids.each { id -> selected[id] = jarFor(id) }
+}
+enable('withTwilightForest', ['twilightforest'])
+enable('withIceAndFire', ['iceandfire_fabric'])
+enable('withAquamirae', ['aquamirae', 'fragmentum', 'geckolib'])
+enable('withMutantMonsters', ['mutantmonsters', 'puzzleslib', 'forgeconfigapiport'])
+
+def pending = new ArrayDeque(selected.values())
+while (!pending.empty) {
+    children(pending.remove()).each { jar ->
+        def mod = new java.util.zip.ZipFile(jar).withCloseable { zip ->
+            new groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry('fabric.mod.json')))
+        }
+        // Loader supplies MixinExtras. Prefer the pinned external config port and newer NightConfig.
+        if (mod.id != 'mixinextras' && !selected.containsKey(mod.id)) {
+            selected[mod.id] = jar
+            pending.add(jar)
+        } else if (mod.id.startsWith('com_electronwill_night-config_') && mod.version == '3.6.6') {
+            selected[mod.id] = jar
+        }
+    }
+}
+dependencies.modRuntimeOnly files(selected.values())

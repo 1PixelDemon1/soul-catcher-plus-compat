@@ -5,20 +5,21 @@ import dev.soulcatcherplus.api.SoulAdapter;
 import dev.soulcatcherplus.api.SoulAdapters;
 import dev.soulcatcherplus.companion.CompanionBrain;
 import dev.soulcatcherplus.companion.SoulMinions;
-import twilightforest.entity.monster.LichMinion;
+import java.util.function.Supplier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.resources.ResourceLocation;
-import twilightforest.init.TFEntities;
 import twilightforest.entity.boss.Lich;
+import twilightforest.entity.monster.LichMinion;
+import twilightforest.init.TFEntities;
 
-/** Optional Twilight Forest 4.3.2508 links: exact creators, never nearby adoption. */
+/** Optional Twilight Forest Fabric 1.4.7 links: exact creators, never nearby adoption. */
 public final class TwilightForestCompat {
     public static void register() {
-        registerTickSummoner("snow_queen", TFEntities.ICE_CRYSTAL.get());
-        registerTickSummoner("swarm_spider", TFEntities.SWARM_SPIDER.get());
-        registerTickSummoner("carminite_broodling", TFEntities.CARMINITE_BROODLING.get());
+        registerTickSummoner("snow_queen", () -> TFEntities.ICE_CRYSTAL.get());
+        registerTickSummoner("swarm_spider", () -> TFEntities.SWARM_SPIDER.get());
+        registerTickSummoner("carminite_broodling", () -> TFEntities.CARMINITE_BROODLING.get());
         SoulAdapters.register(id("lich"), new LichAdapter());
         SoulAdapters.register(id("lich_minion"), new LichMinionAdapter());
         // Ur-Ghast uses a native spawn-site hook: damage can trigger its summon outside its own tick.
@@ -26,10 +27,10 @@ public final class TwilightForestCompat {
 
     private static ResourceLocation id(String path) { return new ResourceLocation("twilightforest", path); }
 
-    private static void registerTickSummoner(String parent, EntityType<?> child) {
+    private static void registerTickSummoner(String parent, Supplier<? extends EntityType<?>> child) {
         SoulAdapters.register(id(parent), new SoulAdapter() {
             @Override public boolean inheritsTickSpawn(Mob summoner, EntityType<?> childType) {
-                return childType == child;
+                return childType == child.get();
             }
         });
     }
@@ -38,7 +39,7 @@ public final class TwilightForestCompat {
     public static boolean allowsMaster(Mob child, Lich candidate) {
         if (!CompanionBrain.isSoul(child)) return !CompanionBrain.isSoul(candidate);
         if (!SoulMinions.isMinion(child) || !CompanionBrain.isSoul(candidate) || SoulMinions.isMinion(candidate)) return false;
-        return candidate.getUUID().equals(child.getPersistentData().getUUID(SoulMinions.ROOT))
+        return candidate.getUUID().equals(dev.soulcatcherplus.SoulData.of(child).getUUID(SoulMinions.ROOT))
             && CompanionBrain.owner(child).equals(CompanionBrain.owner(candidate))
             && CompanionBrain.activeEntry(child) != null
             && CompanionBrain.activeEntry(child) == CompanionBrain.activeEntry(candidate);
@@ -48,7 +49,7 @@ public final class TwilightForestCompat {
     public static boolean mayDismissClone(Lich lich, Lich candidate) {
         if (!CompanionBrain.isSoul(lich)) return !CompanionBrain.isSoul(candidate);
         return candidate.getMasterLich() == lich && SoulMinions.isMinion(candidate)
-            && candidate.getPersistentData().getUUID(SoulMinions.ROOT).equals(lich.getUUID())
+            && dev.soulcatcherplus.SoulData.of(candidate).getUUID(SoulMinions.ROOT).equals(lich.getUUID())
             && CompanionBrain.owner(candidate).equals(CompanionBrain.owner(lich));
     }
 

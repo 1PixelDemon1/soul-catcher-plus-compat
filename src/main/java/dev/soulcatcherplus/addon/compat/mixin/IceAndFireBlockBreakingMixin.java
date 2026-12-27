@@ -9,11 +9,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Sea serpent leaf destruction bypasses both Forge and Ice and Fire grief events. */
 @Pseudo
-@Mixin(targets = "com.github.alexthe666.iceandfire.entity.EntitySeaSerpent", remap = false)
-public abstract class IceAndFireSeaSerpentMixin {
-    @Inject(method = "breakBlock", at = @At("HEAD"), cancellable = true, remap = false)
+@Mixin(targets = {"com.iafabric.entity.EntitySeaSerpent", "com.iafabric.entity.EntityCyclops",
+    "com.iafabric.entity.EntityDragonBase"})
+public abstract class IceAndFireBlockBreakingMixin {
+    @Inject(method = "breakBlock", at = @At("HEAD"), cancellable = true)
     private void soulcatcherplus$preserveBlocks(CallbackInfo callback) {
         if (IceAndFireCompat.isSoul((Entity)(Object)this)) callback.cancel();
     }

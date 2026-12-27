@@ -1,0 +1,42 @@
+{
+  "aquamirae": {
+    "file": "aquamirae-fabric-1.20.1-7.1.14.jar",
+    "source": "NOuOAVhC",
+    "sha256": "8fd6a8b51e7d71cebf28ea0d6d0e5f5c471602f957aaeccbbdb316e94bc52128"
+  },
+  "forgeconfigapiport": {
+    "file": "ForgeConfigAPIPort-v8.0.3-1.20.1-Fabric.jar",
+    "source": "HvR3IdRE",
+    "sha256": "337a8f6c5ba48ef3b3da828f4f6a75d0552ba33f48ce97d3195befdb570e427a"
+  },
+  "fragmentum": {
+    "file": "fragmentum-5.6.0+1.20.1-fabric.jar",
+    "source": "H0dseADS",
+    "sha256": "6d26b2ebbb3c54322ee142376e5ee1ec8e1e868c75e8553d37343fecfbca8902"
+  },
+  "geckolib": {
+    "file": "geckolib-fabric-1.20.1-4.8.6.jar",
+    "source": "rt5We1KU",
+    "sha256": "4c323e8e0c318827cc2fc06f06e4abd3cd84c0e08a7ca73a11ad6d72d21c6727"
+  },
+  "iceandfire_fabric": {
+    "file": "IceAndFire-Fabric-1.20.1-1.0.6-beta.jar",
+    "source": "https://cursemaven.com/curse/maven/ice-and-fire-fabric-1757205/9637954/ice-and-fire-fabric-1757205-9637954.jar",
+    "sha256": "c7a772426ebc5139d5614f56050e7c7896b7436a7dea43d186b33954adcbd57b"
+  },
+  "mutantmonsters": {
+    "file": "MutantMonsters-v8.0.8-1.20.1-Fabric.jar",
+    "source": "W1xZlM32",
+    "sha256": "68cb4b73f1cbc755de2bcd1ba3276cc44e0b60e4037463723b390fd8e4fe5632"
+  },
+  "puzzleslib": {
+    "file": "PuzzlesLib-v8.1.36-1.20.1-Fabric.jar",
+    "source": "QSW0oJPl",
+    "sha256": "ed24c24a1453edd183806e074527e8c85cc8397e6ccfcbec8e227fa32b24f92c"
+  },
+  "twilightforest": {
+    "file": "twilightforest-fabric-1.20.1-1.4.7.jar",
+    "source": "QlDGdZxj",
+    "sha256": "f0ddbe6df9bf2c7853324ec6b527b76e25717257fc11bbda1cbe52231d8b3919"
+  }
+}
