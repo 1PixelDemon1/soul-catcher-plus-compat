@@ -4,6 +4,14 @@
 
 No changes yet.
 
+## 1.5.0
+
+- Pair Compat with Soul Catcher Plus 1.5.0 on all four Forge targets and on Fabric 1.19.2, 1.20.1 and 26.3.
+- Add Fabric integrations for Mutant Monsters on all three addon targets, Twilight Forest on 1.19.2 and 1.20.1, Ice and Fire on 1.20.1 and 26.3, and Aquamirae on 1.20.1.
+- Fix Cataclysm companion boss arena returns and a dormant preview pose on Forge 1.20.1.
+
+See the [1.5.0 release notes](docs/releases/1.5.0.md) for loader-specific dependencies and integration details.
+
 ## 1.5.0-prerelease
 
 - Target the matching Soul Catcher Plus 1.5.0-prerelease runtime JAR on Forge 1.16.5, 1.19.2, 1.20.1 and 26.3.
