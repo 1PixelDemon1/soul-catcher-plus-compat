@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: MIT
+def pins = new groovy.json.JsonSlurper().parse(file('scripts/fabric-mods.json'))
+def jarFor = { id ->
+    def jar = file(".tools/fabric-mods/${pins[id].file}")
+    if (!jar.isFile()) throw new GradleException("Missing ${jar.name}. Run python scripts/bootstrap.py")
+    jar
+}
+dependencies.compileOnly files(jarFor('iceandfire_fabric'))
+if (project.hasProperty('withIceAndFire')) dependencies.runtimeOnly files(jarFor('iceandfire_fabric'))
+if (project.hasProperty('withMutantMonsters')) {
+    dependencies.runtimeOnly files(jarFor('mutantmonsters'), jarFor('puzzleslib'), jarFor('forgeconfigapiport'))
+}

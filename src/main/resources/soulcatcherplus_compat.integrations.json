@@ -1,28 +1,29 @@
 {
-  "aquamirae": {
+  "iceandfire": {
     "modIds": [
-      "aquamirae",
-      "ob_aquamirae"
-    ],
-    "mixins": [],
-    "client": [
-      "client.AquamiraeCompanionMusicMixin"
-    ]
-  },
-  "mowziesmobs": {
-    "modIds": [
-      "mowziesmobs"
+      "iceandfire_fabric"
     ],
     "mixins": [
-      "MowzieAreaTargetsMixin"
+      "IceAndFireDragonDestructionMixin",
+      "IceAndFireBlockBreakingMixin",
+      "IceAndFireDeathWormMixin",
+      "IceAndFireSirenMixin",
+      "IceAndFireLegacySirenCharmMixin",
+      "IceAndFireBlockLaunchMixin",
+      "IceAndFireForageMixin"
     ],
-    "client": []
+    "client": [
+      "client.IceAndFireDragonPreviewMixin"
+    ]
   },
-  "twilightforest": {
+  "mutantmonsters": {
     "modIds": [
-      "twilightforest"
+      "mutantmonsters"
     ],
-    "mixins": [],
+    "mixins": [
+      "MutantCreeperDeathPullMixin",
+      "MutantSkeletonDeathMixin"
+    ],
     "client": []
   }
 }

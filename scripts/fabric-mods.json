@@ -1,0 +1,22 @@
+{
+  "forgeconfigapiport": {
+    "file": "ForgeConfigAPIPort-v26.3.1-mc26.3.x-Fabric.jar",
+    "source": "JpKvrr9J",
+    "sha256": "95cc2bd7a943f910a54baf2f65acde301dcfb3d8aeff2c989c04c416d5a4a1cd"
+  },
+  "iceandfire_fabric": {
+    "file": "iceandfire-26.3-9410645.jar",
+    "source": "https://cursemaven.com/curse/maven/ice-and-fire-fabric-1757205/9410645/ice-and-fire-fabric-1757205-9410645.jar",
+    "sha256": "41a47937d69527be872994843632659d1d43f28a2d92828ebd645ef07e837418"
+  },
+  "mutantmonsters": {
+    "file": "mutantmonsters-v26.3.4-mc26.3.x+fabric.jar",
+    "source": "rSpVjOg8",
+    "sha256": "8908f2b30a472a8748459c62d2779c0e36e1098968df1c6e73f5122136352958"
+  },
+  "puzzleslib": {
+    "file": "puzzleslib-v26.3.19-mc26.3.x+fabric.jar",
+    "source": "DD11hxwX",
+    "sha256": "b62a832449faeddf8025813514c746104420cd6e7fd17ac758d190866039906b"
+  }
+}
