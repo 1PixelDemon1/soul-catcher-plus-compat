@@ -4,13 +4,6 @@ package dev.soulcatcherplus.addon.compat;
 import dev.soulcatcherplus.companion.CompanionBrain;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.EntityMobGriefingEvent;
-import net.minecraftforge.event.level.ExplosionEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.registries.ForgeRegistries;
 
 /** Blocks terrain damage from supported companion integrations and their attacks. */
 public final class CompanionTerrain {
@@ -25,22 +18,22 @@ public final class CompanionTerrain {
 
     private static String soulIntegration(Entity entity) {
         if (entity == null || !CompanionBrain.isSoul(entity)) return null;
-        var type = ForgeRegistries.ENTITY_TYPES.getKey(entity.getType());
+        var type = net.minecraft.core.Registry.ENTITY_TYPE.getKey(entity.getType());
         if (type == null) return null;
         String id = IntegrationSettings.idForMod(type.getNamespace());
         if (id == null) return null;
-        if (id.equals("twilightforest") || id.equals("aquamirae") || id.equals("mowziesmobs") || id.equals("cataclysm")) return id;
+        if (id.equals("twilightforest")) return id;
         if (id.equals("mutantmonsters") && (type.getPath().equals("mutant_creeper") || type.getPath().equals("creeper_minion"))) return id;
         return null;
     }
 
     private static String attackIntegration(Entity source) {
-        String saved = source.getPersistentData().getString(ATTACK_INTEGRATION);
+        String saved = dev.soulcatcherplus.SoulData.of(source).getString(ATTACK_INTEGRATION);
         if (!saved.isEmpty()) return saved;
         String id = soulIntegration(source);
         if (id == null && source instanceof Projectile projectile) id = soulIntegration(projectile.getOwner());
-        if (id == null && source.getPersistentData().getBoolean(LEGACY_PROTECTED_ATTACK)) {
-            var type = ForgeRegistries.ENTITY_TYPES.getKey(source.getType());
+        if (id == null && dev.soulcatcherplus.SoulData.of(source).getBoolean(LEGACY_PROTECTED_ATTACK)) {
+            var type = net.minecraft.core.Registry.ENTITY_TYPE.getKey(source.getType());
             if (type != null) id = IntegrationSettings.idForMod(type.getNamespace());
         }
         return id;
@@ -51,36 +44,15 @@ public final class CompanionTerrain {
         String id = attackIntegration(source);
         if (id != null) return IntegrationSettings.enabled(id);
         // Keep old unattributed projectiles safe unless an installed integration was switched off.
-        return source.getPersistentData().getBoolean(LEGACY_PROTECTED_ATTACK)
+        return dev.soulcatcherplus.SoulData.of(source).getBoolean(LEGACY_PROTECTED_ATTACK)
             && !IntegrationSettings.hasDisabledInstalledIntegration();
     }
 
     public static void protectAttack(Entity attack, Entity source) {
         if (source == null) return;
         String id = attackIntegration(source);
-        if (id != null && IntegrationSettings.enabled(id)) attack.getPersistentData().putString(ATTACK_INTEGRATION, id);
-        else if (id == null && protectsTerrain(source)) attack.getPersistentData().putBoolean(LEGACY_PROTECTED_ATTACK, true);
-    }
-
-    @SubscribeEvent
-    public static void rememberProjectileSource(EntityJoinLevelEvent event) {
-        // Projectiles can outlive their shooter or have their owner changed by reflection.
-        if (!event.getLevel().isClientSide && event.getEntity() instanceof Projectile projectile) {
-            protectAttack(projectile, projectile.getOwner());
-        }
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void griefing(EntityMobGriefingEvent event) {
-        if (protectsTerrain(event.getEntity())) event.setResult(Event.Result.DENY);
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void explosion(ExplosionEvent.Detonate event) {
-        var explosion = event.getExplosion();
-        if (protectsTerrain(explosion.getExploder()) || protectsTerrain(explosion.getSourceMob())) {
-            event.getAffectedBlocks().clear();
-        }
+        if (id != null && IntegrationSettings.enabled(id)) dev.soulcatcherplus.SoulData.of(attack).putString(ATTACK_INTEGRATION, id);
+        else if (id == null && protectsTerrain(source)) dev.soulcatcherplus.SoulData.of(attack).putBoolean(LEGACY_PROTECTED_ATTACK, true);
     }
 
     private CompanionTerrain() {}

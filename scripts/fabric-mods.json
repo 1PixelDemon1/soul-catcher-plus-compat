@@ -1,0 +1,27 @@
+{
+  "forgeconfigapiport": {
+    "file": "ForgeConfigAPIPort-v4.2.11-1.19.2-Fabric.jar",
+    "source": "3VCgXZ79",
+    "sha256": "bd69f0c6837c718d7dbd7416fbc4dbfecbfa71af1a1f409b3ecdf90b8d70f093"
+  },
+  "mutantmonsters": {
+    "file": "MutantMonsters-v4.0.6-1.19.2-Fabric.jar",
+    "source": "E6MjVWsN",
+    "sha256": "c5ef92ec6e2a100f97fa86850b3e28141dfc6c83a4ff32c507ed7094b2ef4990"
+  },
+  "puzzleslib": {
+    "file": "PuzzlesLib-v4.4.3-1.19.2-Fabric.jar",
+    "source": "hYKHLRZ3",
+    "sha256": "499168a2bb910c499bcdfbc69b615cf9383eddbfc8acee8e5a81485bed9c0a7f"
+  },
+  "twilightforest": {
+    "file": "twilightforest-1.19.2-4490392.jar",
+    "source": "https://cursemaven.com/curse/maven/the-twilight-forest-227639/4490392/the-twilight-forest-227639-4490392.jar",
+    "sha256": "71f82493e245230e2839e2603f9e20a50db4a6ebceda74006d53ad50ffc3898c"
+  },
+  "porting_lib": {
+    "file": "porting_lib-2.1.1453+1.19.2.jar",
+    "source": "CKmrgXKo",
+    "sha256": "18ea5f434206a76fe262acdee1b14ffa4518a86b12dc23b83d2877325ffd05b7"
+  }
+}

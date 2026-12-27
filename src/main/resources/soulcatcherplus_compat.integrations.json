@@ -1,81 +1,4 @@
 {
-  "aquamirae": {
-    "modIds": [
-      "aquamirae",
-      "ob_aquamirae"
-    ],
-    "mixins": [
-      "AquamiraeMazeMotherTerrainMixin"
-    ],
-    "client": [
-      "client.AquamiraeCompanionMusicMixin"
-    ]
-  },
-  "cataclysm": {
-    "modIds": [
-      "cataclysm"
-    ],
-    "mixins": [
-      "CataclysmBossTargetsMixin",
-      "CataclysmLavaBombMixin",
-      "CataclysmHarbingerHeadsMixin",
-      "CataclysmLeviathanTerrainMixin",
-      "CataclysmLeviathanBeamsMixin",
-      "CataclysmLeviathanBeamPortalMixin",
-      "CataclysmLeviathanRiftMixin"
-    ],
-    "client": [
-      "client.CataclysmBossMusicMixin",
-      "client.CataclysmBossSoundMixin"
-    ]
-  },
-  "iceandfire": {
-    "modIds": [
-      "iceandfire"
-    ],
-    "mixins": [
-      "IceAndFireDragonDestructionMixin",
-      "IceAndFireSeaSerpentMixin",
-      "IceAndFireDeathWormMixin",
-      "IceAndFireSirenMixin",
-      "IceAndFireSirenCharmMixin"
-    ],
-    "client": [
-      "client.IceAndFireDragonPreviewMixin"
-    ]
-  },
-  "meetyourfight": {
-    "modIds": [
-      "meetyourfight"
-    ],
-    "mixins": [
-      "MeetYourFightBossSpawnMixin"
-    ],
-    "client": [
-      "client.MeetYourFightBossMusicMixin"
-    ]
-  },
-  "mowziesmobs": {
-    "modIds": [
-      "mowziesmobs"
-    ],
-    "mixins": [
-      "MowzieAreaTargetsMixin",
-      "MowzieIceBreathTerrainMixin",
-      "MowzieSculptorTestTerrainMixin"
-    ],
-    "client": []
-  },
-  "mutantmonsters": {
-    "modIds": [
-      "mutantmonsters"
-    ],
-    "mixins": [
-      "MutantCreeperDeathPullMixin",
-      "MutantSkeletonDeathMixin"
-    ],
-    "client": []
-  },
   "twilightforest": {
     "modIds": [
       "twilightforest"
@@ -88,7 +11,21 @@
       "TwilightSnowQueenShieldCollisionMixin",
       "TwilightSnowQueenIceShieldMixin",
       "TwilightFallingIceLandingMixin",
-      "TwilightUrGhastSummonMixin"
+      "TwilightUrGhastSummonMixin",
+      "TwilightNagaTerrainMixin",
+      "TwilightChargeTerrainMixin",
+      "TwilightBorerTerrainMixin",
+      "TwilightRedcapTerrainMixin"
+    ],
+    "client": []
+  },
+  "mutantmonsters": {
+    "modIds": [
+      "mutantmonsters"
+    ],
+    "mixins": [
+      "MutantCreeperDeathPullMixin",
+      "MutantSkeletonDeathMixin"
     ],
     "client": []
   }

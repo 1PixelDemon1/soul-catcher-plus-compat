@@ -16,9 +16,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import net.minecraftforge.fml.loading.FMLLoader;
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.fml.loading.LoadingModList;
+import net.fabricmc.loader.api.FabricLoader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -28,7 +26,6 @@ final class IntegrationSettings {
 
     private IntegrationSettings() {}
 
-    // Use Forge's discovery list in the Mixin phase, before the runtime ModList exists.
     private static final class State {
         private static final Map<String, Integration> INTEGRATIONS = load();
     }
@@ -65,7 +62,7 @@ final class IntegrationSettings {
 
     private static Map<String, Integration> load() {
         Map<String, Definition> definitions = readManifest();
-        Path config = FMLPaths.CONFIGDIR.get().resolve("soulcatcherplus-compat.properties");
+        Path config = FabricLoader.getInstance().getConfigDir().resolve("soulcatcherplus-compat.properties");
         Properties properties = readConfig(config, definitions);
         Map<String, Integration> result = new LinkedHashMap<>();
         for (Map.Entry<String, Definition> entry : definitions.entrySet()) {
@@ -118,13 +115,9 @@ final class IntegrationSettings {
     }
 
     private static String installedMod(Definition definition) {
-        LoadingModList discovery = FMLLoader.getLoadingModList();
-        if (discovery == null) return null;
-        var installed = discovery.getMods();
-        for (var mod : installed) {
-            if (definition.modIds.contains(mod.getModId())) {
-                return mod.getModId() + " " + mod.getVersion();
-            }
+        for (String id : definition.modIds) {
+            var mod = FabricLoader.getInstance().getModContainer(id);
+            if (mod.isPresent()) return id + " " + mod.get().getMetadata().getVersion().getFriendlyString();
         }
         return null;
     }

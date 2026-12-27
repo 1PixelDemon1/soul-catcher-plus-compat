@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: MIT
+// Loom removes nested mods from remapped metadata. Expose them separately in development.
+def pins = new groovy.json.JsonSlurper().parse(file('scripts/fabric-mods.json'))
+def jarFor = { id ->
+    def jar = file(".tools/fabric-mods/${pins[id].file}")
+    if (!jar.isFile()) throw new GradleException("Missing ${jar.name}. Run python scripts/bootstrap.py")
+    jar
+}
+def extracted = file('.tools/nested')
+extracted.mkdirs()
+def children = { File jar ->
+    new java.util.zip.ZipFile(jar).withCloseable { zip ->
+        def meta = new groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry('fabric.mod.json')))
+        (meta.jars ?: []).collect { child ->
+            def entry = zip.getEntry(child.file)
+            def target = new File(extracted, "${entry.crc}-${new File(entry.name).name}")
+            if (!target.exists()) zip.getInputStream(entry).withCloseable { input -> target.bytes = input.bytes }
+            target
+        }
+    }
+}
+
+def forest = jarFor('twilightforest')
+def portingLib = jarFor('porting_lib')
+def api = children(portingLib).findAll { it.name ==~ /[0-9]+-porting_lib_(entity|lazy_registration)-[0-9].*jar/ }
+dependencies.modCompileOnly files([forest, jarFor('mutantmonsters')] + api)
+
+def selected = [:]
+def enable = { flag, ids ->
+    if (project.hasProperty(flag)) ids.each { id -> selected[id] = jarFor(id) }
+}
+enable('withMutantMonsters', ['mutantmonsters', 'puzzleslib', 'forgeconfigapiport'])
+
+// Prefer the newer Cardinal Components and NightConfig in the Mutant Monsters dependency set.
+enable('withTwilightForest', ['porting_lib', 'twilightforest'])
+def pending = new ArrayDeque(selected.values())
+while (!pending.empty) {
+    children(pending.remove()).each { jar ->
+        def mod = new java.util.zip.ZipFile(jar).withCloseable { zip ->
+            new groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry('fabric.mod.json')))
+        }
+        // Loader supplies MixinExtras and Fabric API provides data generation.
+        if (!(mod.id in ['mixinextras', 'com_github_llamalad7_mixinextras', 'fabric-data-generation-api-v1']) && !selected.containsKey(mod.id)) {
+            selected[mod.id] = jar
+            pending.add(jar)
+        }
+    }
+}
+dependencies.modRuntimeOnly files(selected.values())

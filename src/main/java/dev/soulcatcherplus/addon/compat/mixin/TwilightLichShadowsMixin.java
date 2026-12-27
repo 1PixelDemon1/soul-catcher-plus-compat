@@ -13,19 +13,19 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import twilightforest.entity.boss.Lich;
 
 @Pseudo
-@Mixin(targets = "twilightforest.entity.ai.goal.LichShadowsGoal", remap = false)
+@Mixin(targets = "twilightforest.entity.ai.goal.LichShadowsGoal")
 public abstract class TwilightLichShadowsMixin {
     @Shadow(remap = false) @Final private Lich lich;
 
     @Redirect(method = "findNewMaster()V", at = @At(value = "INVOKE",
-        target = "Ltwilightforest/entity/boss/Lich;getNearbyLiches()Ljava/util/List;"), remap = false)
+        target = "Ltwilightforest/entity/boss/Lich;getNearbyLiches()Ljava/util/List;"))
     private List<Lich> soulcatcherplus$masters(Lich source) {
         return source.getNearbyLiches().stream().filter(candidate -> TwilightForestCompat.allowsMaster(lich, candidate))
             .collect(Collectors.toList());
     }
 
     @Redirect(method = "despawnClones()V", at = @At(value = "INVOKE",
-        target = "Ltwilightforest/entity/boss/Lich;getNearbyLiches()Ljava/util/List;"), remap = false)
+        target = "Ltwilightforest/entity/boss/Lich;getNearbyLiches()Ljava/util/List;"))
     private List<Lich> soulcatcherplus$ownClones(Lich source) {
         return source.getNearbyLiches().stream().filter(candidate -> TwilightForestCompat.mayDismissClone(lich, candidate))
             .collect(Collectors.toList());

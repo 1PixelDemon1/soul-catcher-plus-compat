@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "soulcatcherplus_compat",
+  "version": "${version}",
+  "name": "Soul Catcher Plus Compat",
+  "environment": "*",
+  "license": "MIT",
+  "icon": "logo.png",
+  "entrypoints": {
+    "main": [
+      "dev.soulcatcherplus.addon.compat.CompatAddon"
+    ]
+  },
+  "mixins": [
+    "soulcatcherplus_compat.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.19.2",
+    "java": ">=17",
+    "fabric-api": "*",
+    "soulcatcherplus": "=${core_version}"
+  }
+}
