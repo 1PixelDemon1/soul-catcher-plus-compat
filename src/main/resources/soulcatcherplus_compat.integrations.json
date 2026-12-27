@@ -17,6 +17,7 @@
     ],
     "mixins": [
       "CataclysmBossTargetsMixin",
+      "CataclysmBossHomeMixin",
       "CataclysmLavaBombMixin",
       "CataclysmHarbingerHeadsMixin",
       "CataclysmLeviathanTerrainMixin",

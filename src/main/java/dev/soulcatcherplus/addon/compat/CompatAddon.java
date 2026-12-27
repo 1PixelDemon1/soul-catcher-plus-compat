@@ -18,6 +18,7 @@ public final class CompatAddon {
     private void setup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             MinecraftForge.EVENT_BUS.register(CompanionTerrain.class);
+            IntegrationSettings.register("cataclysm", CataclysmScyllaAdapter::register);
             IntegrationSettings.register("iceandfire", () -> IceAndFireCompat.register());
             IntegrationSettings.register("twilightforest", () -> TwilightForestCompat.register());
             org.apache.logging.log4j.LogManager.getLogger().info("Soul Catcher Plus integration addon initialized");
